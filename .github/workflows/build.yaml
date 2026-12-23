@@ -46,6 +46,10 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+
+      - name: Deploy
+        working-directory: ${{ vars.DOCKER_COMPOSE_DIR }}
+        run: docker compose up -d --pull always homepage
       
       - name: Deploy to Pi
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
